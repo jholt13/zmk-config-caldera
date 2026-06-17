@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caldera Keyboard — Stock Layout</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: 'SF Mono', ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+      background: #fff;
+      color: #111;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    a { color: #111; }
+    h1 { font-size: 1.3rem; font-weight: 600; margin: 0 0 0.25rem; }
+    .subtitle { color: #555; margin: 0 0 2rem; font-size: 0.9rem; }
+    h2 {
+      font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.09em; color: #888;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 0.35rem; margin: 2.5rem 0 1rem;
+    }
+
+    /* Layer buttons */
+    .layers { margin-bottom: 1rem; display: flex; gap: 0.35rem; }
+    .layer-btn {
+      font: inherit; font-size: 0.78rem;
+      padding: 0.2rem 0.7rem;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      background: #fff;
+      cursor: pointer;
+      color: #555;
+    }
+    .layer-btn.active { background: #111; color: #fff; border-color: #111; }
+
+    /* Keyboard */
+    .keyboard { display: flex; gap: 1.8rem; margin-bottom: 2.5rem; align-items: start; }
+    .half { display: grid; grid-template-columns: repeat(6, 2.5rem); gap: 3px; }
+    .key {
+      width: 2.5rem; height: 2.5rem;
+      border: 1px solid #d0d0d0;
+      border-radius: 3px;
+      background: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.68rem;
+      text-align: center;
+      line-height: 1.25;
+      box-shadow: 0 1px 0 #bbb;
+      padding: 2px;
+    }
+    .key.empty {
+      border: 1px dashed #e4e4e4;
+      color: #d0d0d0;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th { text-align: left; padding: 0.35rem 0.6rem; border-bottom: 2px solid #111; font-size: 0.78rem; }
+    td { padding: 0.35rem 0.6rem; border-bottom: 1px solid #f0f0f0; }
+
+    /* Text content */
+    ol, ul { padding-left: 1.4rem; margin: 0.5rem 0 1rem; }
+    li { margin-bottom: 0.3rem; }
+    code { background: #f2f2f2; padding: 0.1em 0.35em; border-radius: 3px; font: inherit; font-size: 0.88em; }
+    pre { background: #f2f2f2; padding: 0.8rem 1rem; border-radius: 4px; font: inherit; font-size: 0.85em; overflow-x: auto; margin: 0.5rem 0 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Caldera Keyboard</h1>
+  <p class="subtitle">Stock firmware for the <a href="https://github.com/christianselig/caldera-keyboard">Caldera</a> split keyboard by Christian Selig.</p>
+
+  <h2>Layout</h2>
+  <div class="layers">
+    <button class="layer-btn active" onclick="showLayer(this,'default')">Default</button>
+    <button class="layer-btn" onclick="showLayer(this,'lower')">Lower</button>
+  </div>
+  <div id="layer-default" class="keyboard"><div class="half"><div class="key">`</div><div class="key">1</div><div class="key">2</div><div class="key">3</div><div class="key">4</div><div class="key">5</div><div class="key">⇥</div><div class="key">Q</div><div class="key">W</div><div class="key">E</div><div class="key">R</div><div class="key">T</div><div class="key">⇪</div><div class="key">A</div><div class="key">S</div><div class="key">D</div><div class="key">F</div><div class="key">G</div><div class="key">⇧</div><div class="key">Z</div><div class="key">X</div><div class="key">C</div><div class="key">V</div><div class="key">B</div><div class="key">⌃</div><div class="key">⌥</div><div class="key">⌘</div><div class="key">␣</div><div class="key">⌥</div><div class="key">⌘</div></div><div class="half"><div class="key">6</div><div class="key">7</div><div class="key">8</div><div class="key">9</div><div class="key">0</div><div class="key">⌫</div><div class="key">Y</div><div class="key">U</div><div class="key">I</div><div class="key">O</div><div class="key">P</div><div class="key">\</div><div class="key">H</div><div class="key">J</div><div class="key">K</div><div class="key">L</div><div class="key">;</div><div class="key">↵</div><div class="key">N</div><div class="key">M</div><div class="key">,</div><div class="key">.</div><div class="key">/</div><div class="key">'</div><div class="key">␣</div><div class="key">LWR</div><div class="key">◀</div><div class="key">▼</div><div class="key">▲</div><div class="key">▶</div></div></div>
+  <div id="layer-lower" class="keyboard" style="display:none"><div class="half"><div class="key empty">·</div><div class="key">BT1</div><div class="key">BT2</div><div class="key">BT3</div><div class="key">BT4</div><div class="key">BT5</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key">(</div><div class="key">)</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div></div><div class="half"><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key">CLR</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key">[</div><div class="key">]</div><div class="key">-</div><div class="key">=</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key">LWR</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div><div class="key empty">·</div></div></div>
+  <script>
+    function showLayer(btn, name) {
+      document.querySelectorAll('.keyboard').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('layer-' + name).style.display = 'flex';
+      btn.classList.add('active');
+    }
+  </script>
+
+  <h2>Firmware</h2>
+  <table>
+    <thead>
+      <tr><th>Release</th><th>Date</th><th>Left Half</th><th>Right Half</th></tr>
+    </thead>
+    <tbody><tr><td colspan="4">No releases yet.</td></tr></tbody>
+  </table>
+
+  <h2>Flashing</h2>
+  <ol>
+    <li>Double-tap the reset button on one half — <code>NICENANO</code> mounts as a USB drive.</li>
+    <li>Open Terminal and run:</li>
+  </ol>
+  <pre>dd if=caldera_left.uf2 of=/Volumes/NICENANO/firmware.uf2</pre>
+  <p>The board flashes and reboots automatically. Repeat for the right half with <code>caldera_right.uf2</code>.</p>
+  <p>If the <code>cp</code> command is preferred, use <code>cp -X</code> to suppress macOS extended attribute errors.</p>
+
+  <h2>Bluetooth</h2>
+  <p>Supports up to 5 paired devices. Hold <code>LWR</code> and tap:</p>
+  <ul>
+    <li><strong>1 – 5</strong> &nbsp;— switch to profile 1–5</li>
+    <li><strong>⌫ (Backspace)</strong> &nbsp;— clear the bond on the current profile</li>
+  </ul>
+  <p>On first use with a new profile, the keyboard will advertise for pairing. Open Bluetooth settings on your device and select <em>Caldera</em>.</p>
+</body>
+</html>

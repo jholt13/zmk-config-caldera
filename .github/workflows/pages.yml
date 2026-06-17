@@ -1,0 +1,83 @@
+name: Pages
+
+on:
+  workflow_run:
+    workflows: ["Build"]
+    types: [completed]
+    branches: [main, caldera]
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: ${{ github.event.workflow_run.head_branch }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_branch }}
+
+      - name: Download firmware
+        run: |
+          gh run download "$RUN_ID" \
+            --repo "$GITHUB_REPOSITORY" \
+            --name firmware \
+            --dir firmware/
+
+      - name: Set release tag
+        run: echo "TAG=${BRANCH}-v$(date +%Y-%m-%d)" >> "$GITHUB_ENV"
+
+      - name: Publish release
+        run: |
+          LEFT=$(find firmware/ -name "*caldera_left*.uf2" | head -1)
+          RIGHT=$(find firmware/ -name "*caldera_right*.uf2" | head -1)
+          cp "$LEFT" caldera_left.uf2
+          cp "$RIGHT" caldera_right.uf2
+
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" &>/dev/null; then
+            gh release upload "$TAG" caldera_left.uf2 caldera_right.uf2 --clobber
+          else
+            gh release create "$TAG" caldera_left.uf2 caldera_right.uf2 \
+              --title "Firmware ${TAG}" \
+              --notes "Automated build from the \`${BRANCH}\` branch."
+          fi
+
+      - name: Fetch releases for this branch
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases" --paginate \
+            --jq "[.[] | select(.tag_name | startswith(\"${BRANCH}-v\"))]" \
+            > releases.json
+
+      - name: Generate page
+        run: |
+          mkdir -p deploy
+          python3 docs/generate_page.py \
+            --branch "$BRANCH" \
+            --releases releases.json \
+            --output deploy/index.html
+
+      - name: Set deploy destination
+        run: |
+          if [ "$BRANCH" = "main" ]; then
+            echo "DEST_DIR=" >> "$GITHUB_ENV"
+          else
+            echo "DEST_DIR=$BRANCH" >> "$GITHUB_ENV"
+          fi
+
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: deploy
+          publish_branch: gh-pages
+          destination_dir: ${{ env.DEST_DIR }}
+          keep_files: true
+          user_name: github-actions[bot]
+          user_email: github-actions[bot]@users.noreply.github.com
+          commit_message: "Deploy ${{ env.BRANCH }} pages [skip ci]"
